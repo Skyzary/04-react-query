@@ -1,6 +1,5 @@
 import type { Movie } from '../../types/movie';
 import css from './MovieGrid.module.css';
-import { ReactPaginate } from 'react-paginate';
 
 interface MovieGridProps {
   movies: Movie[];
