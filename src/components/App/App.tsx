@@ -8,7 +8,7 @@ import css from './App.module.css';
 import Loader from '../Loader/Loader';
 import MovieModal from '../MovieModal/MovieModal';
 import ErrorMessage from '../ErrorMessage/ErrorMessage';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import ReactPaginate from 'react-paginate';
 
 export default function App() {
@@ -21,7 +21,7 @@ export default function App() {
     queryKey: ['movies', currentQuery, page],
     queryFn: () => fetchMovies(currentQuery, page),
     enabled: !!currentQuery,
-    keepPreviousData: ,
+    placeholderData: keepPreviousData,
   });
 
   const movies = data?.movies || [];
