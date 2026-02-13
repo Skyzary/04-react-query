@@ -21,6 +21,7 @@ export default function App() {
     queryKey: ['movies', currentQuery, page],
     queryFn: () => fetchMovies(currentQuery, page),
     enabled: !!currentQuery,
+    keepPreviousData: ,
   });
 
   const movies = data?.movies || [];
